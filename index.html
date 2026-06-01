@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<!--
+  Music as a Language — projector deck (presentation aid)
+  ───────────────────────────────────────────────────────
+  This runs like PowerPoint but carries live interactive diagrams a .pptx can't.
+
+  HOW TO EDIT:
+    • In the browser → click "✎ Edit" (top-right) or press E, then click any
+                    headline/paragraph and type. Autosaves. Shareable once
+                    deployed (see README). This is the everyday way to edit copy.
+    • In the source → each slide is a <section class="slide"> block below; edit
+                    the words directly, save, refresh. Use this for structure.
+    • Reorder     → drag thumbnails in the left rail, OR cut/paste a whole
+                    <section>…</section> block to a new spot in this file.
+    • Add a slide → copy any <section class="slide">…</section>, paste it where
+                    you want it, change the data-label and contents.
+    • Remove/skip → right-click a thumbnail in the rail (Skip / Delete), or just
+                    delete the <section> block here.
+    • Present     → ←/→ (or PgUp/PgDn / Space) to move, R to reset, click a
+                    thumbnail to jump. Tap left/right halves on touch screens.
+    • Export PDF  → browser Print → "Save as PDF" gives one slide per page.
+    • Theme       → use the "Aa" switcher (bottom-right), or set the defaults on
+                    the <html> tag below: data-type / data-paper / data-dividers.
+
+  See README.md for the full guide.
+-->
+<html lang="en" data-type="spectral" data-paper="warm" data-dividers="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Music as a Language — Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..600;1,6..72,300..500&family=Spectral:ital,wght@0,200;0,300;0,400;0,500;1,300;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="deck.css" />
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+
+  <!-- 01 · COVER -->
+  <section class="slide cover" data-label="Title">
+    <div class="eyebrow">A music presentation &amp; performance · Nakano, Tokyo</div>
+    <h1>Music as a<br/><em>Language</em></h1>
+    <div class="rule"></div>
+    <div class="credits">~90 minutes &nbsp;·&nbsp; three musicians, live throughout<br/>a guided experience, not a lecture</div>
+  </section>
+
+  <!-- 02 · OPENING -->
+  <section class="slide" data-label="Show of hands">
+    <div class="meta"><div class="l"><span>Opening</span><span class="dot">·</span><span>Show of hands</span></div><span>5 min</span></div>
+    <div class="body" style="justify-content:center;gap:8px">
+      <div class="kicker" style="margin-bottom:26px">Before we begin —</div>
+      <div class="handprompt">
+        <div class="q"><span class="qn">01</span><span>Who has <em>played</em> an instrument, at some point?</span></div>
+        <div class="q"><span class="qn">02</span><span>Who still plays <em>regularly</em>?</span></div>
+        <div class="q"><span class="qn">03</span><span>Who feels they <em>understand</em> what they're hearing?</span></div>
+      </div>
+      <div class="spacer"></div>
+      <div class="cue">Hands only — so we know who's in the room. No wrong answers.</div>
+    </div>
+  </section>
+
+  <!-- 03 · DIVIDER 1 -->
+  <section class="slide divider" data-label="01 — Divider">
+    <div class="meta"><span>Section 01</span><span>~10 min</span></div>
+    <div class="body" style="justify-content:center">
+      <div class="big-num">01</div>
+      <div class="dkicker">Section One</div>
+      <h2 class="dtitle">Music is a <em>Language</em></h2>
+      <p class="dnote">You've been fluent your whole life — no training required.</p>
+    </div>
+  </section>
+
+  <!-- 04 · S1 lead -->
+  <section class="slide" data-label="Fluent already">
+    <div class="meta"><div class="l"><span>01 · Music is a Language</span></div><span>Talk + live demo</span></div>
+    <div class="body" style="justify-content:center;gap:48px">
+      <p class="lead">Language points at <em>things.</em><br/>Music points at <em>feelings.</em></p>
+      <p class="sub" style="max-width:46ch">That's not a weakness — it's the whole point. Tonight we just give you <em>words</em> for what you already feel.</p>
+      <div class="spacer"></div>
+      <div class="cue demo">Same short phrase, twice — once warm, once cold. “Did that feel different?”</div>
+    </div>
+  </section>
+
+  <!-- 05 · DIVIDER 2 -->
+  <section class="slide divider" data-label="02 — Divider">
+    <div class="meta"><span>Section 02</span><span>~20 min</span></div>
+    <div class="body" style="justify-content:center">
+      <div class="big-num">02</div>
+      <div class="dkicker">Section Two</div>
+      <h2 class="dtitle">Grammar &amp; <em>Syntax</em></h2>
+      <p class="dnote">The architecture of feeling — structure you feel without naming it.</p>
+    </div>
+  </section>
+
+  <!-- 06 · S2 parallel diagram -->
+  <section class="slide" data-label="Language ↔ Music">
+    <div class="meta"><div class="l"><span>02 · Grammar &amp; Syntax</span></div><span>The same shape, two media</span></div>
+    <div class="body">
+      <div class="parallel">
+        <div class="col-h">Language</div>
+        <div class="col-h mid"></div>
+        <div class="col-h r">Music</div>
+
+        <div class="row-l">Letters</div><div class="arr">→</div><div class="row-r">Notes</div>
+        <div class="row-l">Words &amp; phrases</div><div class="arr">→</div><div class="row-r">Chords</div>
+        <div class="row-l">A sentence — subject, predicate, object</div><div class="arr">→</div><div class="row-r">A progression — away, tension, home</div>
+        <div class="row-l">Poetry &amp; complex literature</div><div class="arr">→</div><div class="row-r">Jazz &amp; complex harmony</div>
+        <div class="row-l">Big words you don't understand</div><div class="arr">→</div><div class="row-r">Complex chords played without function</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 · S2 HARMONY EXPLORER -->
+  <section class="slide" data-label="Harmony Explorer">
+    <div class="meta"><div class="l"><span>02 · Harmony Explorer</span><span class="dot">·</span><span>interactive</span></div><span>Tension &amp; resolution</span></div>
+    <div class="body">
+      <div class="harmony" id="harmony">
+        <div class="arc">
+          <span class="tlab">tension</span>
+          <svg viewBox="0 0 1000 230" preserveAspectRatio="none">
+            <line x1="0" y1="200" x2="1000" y2="200" stroke="var(--line)" stroke-width="1.5"/>
+            <path id="arcPath" fill="none" stroke="var(--tick)" stroke-width="3" stroke-linecap="round"/>
+            <circle id="arcDot" r="11" fill="var(--ink)"/>
+          </svg>
+        </div>
+        <div class="chords" id="chords">
+          <button class="chord active" data-i="0"><span class="step">1 · start</span><span class="feel"><span class="lbl">Home</span></span><span class="roman"><span class="lbl">stable · tonic</span></span></button>
+          <button class="chord" data-i="1"><span class="step">2 · move</span><span class="feel"><span class="lbl">Leaving</span></span><span class="roman"><span class="lbl">subdominant</span></span></button>
+          <button class="chord" data-i="2"><span class="step">3 · lean</span><span class="feel"><span class="lbl">Tension</span></span><span class="roman"><span class="lbl">dominant</span></span></button>
+          <button class="chord" data-i="3"><span class="step">4 · land</span><span class="feel"><span class="lbl" data-state="normal" data-on>Resolved</span><span class="lbl" data-state="swap">Surprise</span></span><span class="roman"><span class="lbl" data-state="normal" data-on>back home</span><span class="lbl" data-state="swap">deceptive</span></span></button>
+        </div>
+        <div class="readout">
+          <span class="cap" id="harmCap">
+            <span class="capline" data-cap="0" data-on>Home. Settled, at rest — nothing needs to happen yet.</span>
+            <span class="capline" data-cap="1">We leave home. A little motion — a question opens up.</span>
+            <span class="capline" data-cap="2">Tension. This chord leans hard; it wants to resolve.</span>
+            <span class="capline" data-cap="3">Home again. The sentence lands — that release is the feeling.</span>
+            <span class="capline" data-cap="decep">We expected home — and got somewhere else. Same grammar, a twist of meaning.</span>
+          </span>
+          <div class="controls">
+            <button class="hbtn" id="swapBtn">Swap the ending</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 · DIVIDER 3 -->
+  <section class="slide divider" data-label="03 — Divider">
+    <div class="meta"><span>Section 03</span><span>~15 min</span></div>
+    <div class="body" style="justify-content:center">
+      <div class="big-num">03</div>
+      <div class="dkicker">Section Three</div>
+      <h2 class="dtitle">Tone &amp; <em>Accent</em></h2>
+      <p class="dnote">Same sentence — how you say it changes everything.</p>
+    </div>
+  </section>
+
+  <!-- 09 · S3 lead -->
+  <section class="slide" data-label="Same words, different meaning">
+    <div class="meta"><div class="l"><span>03 · Tone &amp; Accent</span></div><span>How you say it</span></div>
+    <div class="body">
+      <div class="spacer"></div>
+      <div class="kicker" style="margin-bottom:34px">Same words — opposite meaning</div>
+      <div class="finerow">
+        <span class="lead fine">“I'm fine.”&nbsp;🙂</span>
+        <span class="lead fine dim">“I'm fine…”&nbsp;😒</span>
+      </div>
+      <p class="sub fmax">Same words. Opposite meanings. In music: same notes — but loud or soft, smooth or sharp, rushed or held — and the feeling flips. <em>That's your voice.</em></p>
+      <div class="spacer"></div>
+      <div class="cue demo">One melody, three characters: playful · mournful · aggressive. Name it before I label it.</div>
+    </div>
+  </section>
+
+  <!-- 10 · S3 DYNAMICS VISUALIZER -->
+  <section class="slide" data-label="Dynamics Visualizer">
+    <div class="meta"><div class="l"><span>03 · Dynamics Visualizer</span><span class="dot">·</span><span>interactive</span></div><span>Same line, different touch</span></div>
+    <div class="body">
+      <div class="dyn" id="dyn">
+        <div class="modes" id="dynModes">
+          <button data-m="soft" class="active"><span class="dynlbl">Soft</span></button>
+          <button data-m="loud"><span class="dynlbl">Loud</span></button>
+          <button data-m="smooth"><span class="dynlbl">Smooth</span></button>
+          <button data-m="sharp"><span class="dynlbl">Sharp</span></button>
+        </div>
+        <div class="scope">
+          <div class="midline"></div>
+          <svg viewBox="0 0 1000 400" preserveAspectRatio="none">
+            <polyline id="wave" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="wlab" id="wlab">
+            <span class="wline" data-m="soft" data-on>soft — low, rounded, gentle attack</span>
+            <span class="wline" data-m="loud">loud — broad and full, lots of energy</span>
+            <span class="wline" data-m="smooth">smooth — long even swells, no edges</span>
+            <span class="wline" data-m="sharp">sharp — sudden attacks, hard edges</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 · DIVIDER 4 -->
+  <section class="slide divider" data-label="04 — Divider">
+    <div class="meta"><span>Section 04</span><span>~15 min</span></div>
+    <div class="body" style="justify-content:center">
+      <div class="big-num">04</div>
+      <div class="dkicker">Section Four · primary interaction</div>
+      <h2 class="dtitle">Conversation &amp; <em>Listening</em></h2>
+      <p class="dnote">You're in the conversation too — even in silence.</p>
+    </div>
+  </section>
+
+  <!-- 12 · S4 HEATMAP AUDIENCE -->
+  <section class="slide" data-label="Join — heatmap">
+    <div class="meta"><div class="l"><span>04 · Audience Heatmap</span><span class="dot">·</span><span>on your phone</span></div><span>Live</span></div>
+    <div class="body">
+      <div class="heat-aud">
+        <div class="join">
+          <div class="kicker jk">Open the link — no app, no login</div>
+          <p class="lead jlead">Tap the button <em>whenever you feel something.</em></p>
+          <p class="sub jsub">Surprise, tension, beauty, a chill — anything. Don't overthink it. Your gut is already listening.</p>
+          <div class="qr"><div class="ph"><span class="lab">[ QR CODE ]</span><span class="sub">links to /audience</span></div></div>
+        </div>
+        <div class="phone">
+          <span class="ptop">your phone</span>
+          <div class="tapbtn" id="tapBtn"><span class="taplabel">I felt that</span><span class="ring" id="tapRing"></span></div>
+          <div class="counter"><b id="liveCount">0</b> &nbsp;<span class="countlabel">tapping now</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 · S4 HEATMAP DEBRIEF -->
+  <section class="slide" data-label="Heatmap debrief">
+    <div class="meta"><div class="l"><span>04 · Debrief</span><span class="dot">·</span><span>where we all felt it</span></div><span>Presenter view</span></div>
+    <div class="body">
+      <div class="heat-deb">
+        <p class="sub" style="max-width:70ch;margin-bottom:4px">Here's where the room reacted together. <em>Let's figure out why those moments landed</em> — the heatmap opens the question, it doesn't answer it.</p>
+        <div class="timeline" id="timeline">
+          <svg viewBox="0 0 1000 410" preserveAspectRatio="none" id="tlSvg"></svg>
+        </div>
+        <div class="legend">
+          <span class="sw"><i style="background:var(--line-2)"></i> <span class="legendlabel">performance waveform</span></span>
+          <span class="sw"><i style="background:var(--tick)"></i> <span class="legendlabel">audience tap density</span></span>
+          <span class="sw"><span class="legendlabel">│ dropped marker</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 · DIVIDER 5 -->
+  <section class="slide divider" data-label="05 — Divider">
+    <div class="meta"><span>Section 05</span><span>~20 min</span></div>
+    <div class="body" style="justify-content:center">
+      <div class="big-num">05</div>
+      <div class="dkicker">Section Five</div>
+      <h2 class="dtitle">Fluency, <em>then Freedom</em></h2>
+      <p class="dnote">You can't break free from something you don't understand.</p>
+    </div>
+  </section>
+
+  <!-- 15 · S5 three states -->
+  <section class="slide" data-label="Three states">
+    <div class="meta"><div class="l"><span>05 · Fluency, then Freedom</span></div><span>Same phrase, three ways</span></div>
+    <div class="body">
+      <p class="sub" style="max-width:66ch;margin-bottom:4px">Listen for what changes between two and three — not the notes, the <em>intent.</em></p>
+      <div class="threes">
+        <div class="state"><span class="n">01 · correct</span><h3>By the rules, no pulse</h3><p>Every note right. Nothing said. Grammar with no voice.</p></div>
+        <div class="state"><span class="n">02 · fluent</span><h3>The grammar <em>disappears</em></h3><p>Within the rules, but alive — expression without interruption. Just speaking.</p></div>
+        <div class="state k3"><span class="n">03 · free</span><h3>A break that <em>means</em> something</h3><p>One deliberate deviation. It lands because both player and listener know the rule it leaves.</p></div>
+      </div>
+      <div class="spacer" style="flex:0;height:20px"></div>
+      <div class="cue demo">Improvised on the night — three states, clearly labeled. Then: what made 3 feel chosen, not wrong?</div>
+    </div>
+  </section>
+
+  <!-- 16 · WRAP -->
+  <section class="slide cover" data-label="You already speak it">
+    <div class="eyebrow">Wrap-up</div>
+    <h1 style="font-size:120px">You already speak<br/>this <em>language.</em></h1>
+    <div class="rule"></div>
+    <div class="credits">You learned to speak by listening first.<br/>Tonight only named what you already knew.</div>
+  </section>
+
+</deck-stage>
+
+<script src="deck-stage.js"></script>
+<script src="deck-interactions.js"></script>
+<script src="deck-store.js"></script>
+<script src="deck-edit.js"></script>
+<script src="deck-theme.js"></script>
+</body>
+</html>
