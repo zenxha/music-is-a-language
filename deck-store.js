@@ -87,12 +87,31 @@ window.DeckStore = (function () {
     }
   }
 
+  // Version history (cloud only). Returns null when unavailable so the UI can
+  // explain that history needs the deployed cloud store.
+  async function historyList() {
+    try {
+      var r = await fetch(API + "&history=list", { cache: "no-store" });
+      if (r.ok) { var d = await r.json(); return d.history || []; }
+    } catch (e) {}
+    return null;
+  }
+  async function historyGet(index) {
+    try {
+      var r = await fetch(API + "&history=" + encodeURIComponent(index), { cache: "no-store" });
+      if (r.ok) return await r.json();
+    } catch (e) {}
+    return null;
+  }
+
   return {
     DECK_ID: DECK_ID,
     load: load,
     save: save,
     flush: flush,
     subscribe: subscribe,
+    historyList: historyList,
+    historyGet: historyGet,
     cloudAvailable: function () { return cloudOK === true; },
     hasPending: function () { return pending != null || inFlight; },
   };
