@@ -1,0 +1,13 @@
+{
+  "name": "music-as-a-language-deck",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Editable, shareable HTML slide deck — 'Music as a Language' presentation aid.",
+  "scripts": {
+    "dev": "python3 -m http.server 4173 --bind 127.0.0.1",
+    "dev:cloud": "vercel dev"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
