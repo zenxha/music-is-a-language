@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" data-type="spectral" data-paper="neutral" style="--accent: oklch(0.52 0.12 155)">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Music as a Language — Live Theory Toolkit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..600;1,6..72,300..500&family=Spectral:ital,wght@0,200;0,300;0,400;0,500;1,300;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="toolkit.css" />
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+
+  <!-- 01 · COVER -->
+  <section class="slide cover" data-label="Title">
+    <div class="eyebrow">A live music presentation · Nakano, Tokyo</div>
+    <h1>The Grammar<br/>of a <em>Song</em></h1>
+    <div class="rule"></div>
+    <div class="credits">We'll take a request and learn it in front of you —<br/>and name the things you've always heard but never had words for.</div>
+  </section>
+
+  <!-- 02 · WHAT IS A KEY -->
+  <section class="slide concept" data-label="What is a key">
+    <div class="kicker">The idea</div>
+    <h2 class="stitle">A key is a <em>family</em> of seven chords.</h2>
+    <p class="sub">Pick a home note and you get seven chords that naturally belong together. Almost every song is a conversation among those seven — and the rare outsider that wanders in is exactly where the magic happens.</p>
+  </section>
+
+  <!-- 03 · WHY WHITE KEYS -->
+  <section class="slide concept" data-label="Why white keys">
+    <div class="kicker">Our reference frame</div>
+    <h2 class="stitle">We'll work in <em>C major</em> — all white keys.</h2>
+    <p class="sub">No sharps, no flats. It's the blank canvas everyone already pictures. So the instant a song reaches outside the family, you'll literally <em>see a black key light up</em> — that's the sound you noticed but couldn't name.</p>
+  </section>
+
+  <!-- 04 · TOOLBOX INDEX -->
+  <section class="slide" data-label="The toolbox">
+    <div class="meta"><div class="l"><span>The toolbox</span></div><span>pulled up live, in any order</span></div>
+    <div class="body" style="justify-content:center">
+      <h2 class="stitle" style="font-size:64px;margin-bottom:10px">Resources we'll pull up</h2>
+      <div class="toolbox">
+        <div class="tbx"><span class="tn">05</span><div><div class="tt">The Diatonic Set</div><div class="td">The seven chords of the key, on the keyboard.</div></div></div>
+        <div class="tbx"><span class="tn">06</span><div><div class="tt">Functions</div><div class="td">Home, tension, and the pull between them.</div></div></div>
+        <div class="tbx"><span class="tn">07</span><div><div class="tt">Secondary Dominants</div><div class="td">Borrowing a pull — where the first black keys appear.</div></div></div>
+        <div class="tbx"><span class="tn">08</span><div><div class="tt">Borrowed Chords</div><div class="td">Colours from outside the key.</div></div></div>
+        <div class="tbx"><span class="tn">09</span><div><div class="tt">Live Analysis</div><div class="td">Build the requested song's progression as we go.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · THE DIATONIC SET (hero) -->
+  <section class="slide" data-label="Diatonic Set">
+    <div class="meta"><div class="l"><span>Resource · The Diatonic Set</span><span class="dot">·</span><span>C major</span></div><span>click a chord</span></div>
+    <div class="body">
+      <div class="dia-wrap">
+        <div class="chord-row" id="diaRow"></div>
+        <div class="dia-lower">
+          <div class="scr-kbd-wrap">
+            <div class="kbd" id="diaKbd"></div>
+            <div class="kbd-legend">
+              <span><i class="tone"></i> chord tone</span>
+              <span><i class="root"></i> root</span>
+              <span><i class="out"></i> outside the key</span>
+            </div>
+          </div>
+          <div class="readout" id="diaOut"></div>
+        </div>
+        <div class="dia-note">Notice: seven chords, <span class="hot">not a single black key</span>. That's the whole family of C major.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 · FUNCTIONS -->
+  <section class="slide" data-label="Functions">
+    <div class="meta"><div class="l"><span>Resource · Functions</span></div><span>what each chord wants to do</span></div>
+    <div class="body">
+      <h2 class="stitle" style="font-size:60px">Three jobs: rest, leave, return.</h2>
+      <div class="fn-cols">
+        <div class="fn-col">
+          <div class="fn-name">Tonic <span class="fn-mark">●</span></div>
+          <div class="fn-sub">home · rest</div>
+          <div class="fn-chords"><span class="fn-chip">I</span><span class="fn-chip">vi</span><span class="fn-chip">iii</span></div>
+          <p class="fn-desc">Where the music feels settled. The place every phrase is measured against.</p>
+        </div>
+        <div class="fn-col">
+          <div class="fn-name">Pre-dominant <span class="fn-mark">▽</span></div>
+          <div class="fn-sub">stepping out</div>
+          <div class="fn-chords"><span class="fn-chip">ii</span><span class="fn-chip">IV</span></div>
+          <p class="fn-desc">The motion away from home — opening a question that the dominant will answer.</p>
+        </div>
+        <div class="fn-col">
+          <div class="fn-name">Dominant <span class="fn-mark">◆</span></div>
+          <div class="fn-sub">tension · return</div>
+          <div class="fn-chords"><span class="fn-chip">V</span><span class="fn-chip">vii°</span></div>
+          <p class="fn-desc">Maximum pull. It leans hard toward home — the release when it lands is the feeling.</p>
+        </div>
+      </div>
+      <div class="fn-cadence">The most common sentence in all of music: <b>ii → V → I</b> — leave, lean, land.</div>
+    </div>
+  </section>
+
+  <!-- 07 · SECONDARY DOMINANTS -->
+  <section class="slide" data-label="Secondary Dominants">
+    <div class="meta"><div class="l"><span>Resource · Secondary Dominants</span><span class="dot">·</span><span>the black key appears</span></div><span>click one</span></div>
+    <div class="body">
+      <div class="opt-board">
+        <h2 class="stitle" style="font-size:52px;margin-bottom:4px">A chord that leans hard toward another chord in the key — and needs a black key to do it.</h2>
+        <div class="opt-row" id="secOpts"></div>
+        <div class="opt-lower">
+          <div class="scr-kbd-wrap">
+            <div class="kbd" id="secKbd"></div>
+            <div class="kbd-legend">
+              <span><i class="tone"></i> chord tone</span>
+              <span><i class="root"></i> root</span>
+              <span><i class="out"></i> the new black key</span>
+            </div>
+          </div>
+          <div class="readout" id="secOut"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 · BORROWED CHORDS -->
+  <section class="slide" data-label="Borrowed Chords">
+    <div class="meta"><div class="l"><span>Resource · Borrowed Chords</span><span class="dot">·</span><span>colours from outside</span></div><span>click one</span></div>
+    <div class="body">
+      <div class="opt-board">
+        <h2 class="stitle" style="font-size:52px;margin-bottom:4px">Chords on loan from the parallel minor.</h2>
+        <div class="opt-row" id="borOpts"></div>
+        <div class="opt-lower">
+          <div class="scr-kbd-wrap">
+            <div class="kbd" id="borKbd"></div>
+            <div class="kbd-legend">
+              <span><i class="tone"></i> chord tone</span>
+              <span><i class="root"></i> root</span>
+              <span><i class="out"></i> black key</span>
+            </div>
+          </div>
+          <div class="readout" id="borOut"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 · LIVE ANALYSIS -->
+  <section class="slide" data-label="Live Analysis">
+    <div class="meta"><div class="l"><span>Resource · Live Analysis</span><span class="dot">·</span><span>build the song as we learn it</span></div><span>click to add</span></div>
+    <div class="body">
+      <div class="scratch">
+        <div class="scr-left">
+          <div id="scrPal"></div>
+          <div class="scr-kbd-wrap" style="margin-top:auto">
+            <div class="kbd" id="scrKbd"></div>
+          </div>
+          <div class="scr-note" id="scrNote"></div>
+        </div>
+        <div class="scr-right">
+          <div class="kicker">The progression so far</div>
+          <div class="strip-box"><div class="scr-strip" id="scrStrip"></div></div>
+          <div class="scr-actions">
+            <button class="scr-btn" id="scrUndo">⌫ Undo</button>
+            <button class="scr-btn" id="scrClear">Clear</button>
+          </div>
+          <p class="sub" style="font-size:24px;max-width:34ch">Outsiders show a <span class="hot">red flag</span> with the black key they bring in — that's the moment to stop and explain.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 · CONCLUSION -->
+  <section class="slide closing" data-label="In closing">
+    <div class="meta"><div class="l"><span>In closing</span></div><span>what to take away</span></div>
+    <div class="body" style="justify-content:center">
+      <h2 class="stitle" style="font-size:64px;margin-bottom:8px">A few things to leave with.</h2>
+      <ol class="takeaways">
+        <li class="fragment">
+          <span class="tk-lead">It takes time.</span>
+          <span class="tk-body">You don't need to hold any of this tonight. Fluency is years of listening.</span>
+        </li>
+        <li class="fragment">
+          <span class="tk-lead">It isn't a rulebook.</span>
+          <span class="tk-body">The feeling of the music comes first, always. This is just a framework to help explain why it lands.</span>
+        </li>
+        <li class="fragment">
+          <span class="tk-lead">Naming it doesn't kill it.</span>
+          <span class="tk-body">Putting words to what moves you tends to deepen the feeling.</span>
+        </li>
+        <li class="fragment">
+          <span class="tk-lead">Then you can break it.</span>
+          <span class="tk-body">Once the grammar is second nature, bending a rule becomes a choice instead of a mistake. That's where your own voice lives.</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+</deck-stage>
+
+<script>
+  // v2 shares the deck's support modules. Give it its own cloud content store
+  // (separate from the main deck) and a theme config whose third axis is an
+  // accent colour (chord-tone highlight) rather than the deck's divider style.
+  window.DECK_ID = "music-theory-toolkit";
+  window.DECK_THEME = [
+    { key: "type",   label: "Typeface",  attr: "data-type",  def: "spectral",
+      options: [["spectral","Spectral"],["newsreader","Newsreader"],["source","Source Serif"]] },
+    { key: "paper",  label: "Paper",     attr: "data-paper", def: "neutral",
+      options: [["warm","Warm"],["neutral","Neutral"],["cool","Cool"]] },
+    { key: "accent", label: "Highlight", cssVar: "--accent", def: "oklch(0.52 0.12 155)",
+      options: [["oklch(0.52 0.12 155)","Green"],["oklch(0.52 0.13 255)","Blue"],["oklch(0.555 0.16 32)","Rust"]] }
+  ];
+</script>
+<script src="deck-stage.js"></script>
+<script src="toolkit.js"></script>
+<script src="deck-reveal.js"></script>
+<script src="deck-store.js"></script>
+<script src="deck-edit.js"></script>
+<script src="deck-theme.js"></script>
+</body>
+</html>
