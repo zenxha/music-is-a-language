@@ -1,59 +1,74 @@
 /* ===== Music as a Language — standalone theme switcher =====
  *
- * A tiny, dependency-free replacement for the design-tool "Tweaks" panel.
- * Switches the three theme axes the deck supports and writes them as
- * attributes on <html>, which deck.css keys off of:
+ * A tiny, dependency-free replacement for the design-tool "Tweaks" panel,
+ * shared by the deck and the toolkit. Each page's theme is described by a list
+ * of axes; an axis writes either an attribute on <html> (e.g. data-paper) or a
+ * CSS custom property (e.g. --accent). Choices persist to localStorage (keyed
+ * per deck so the two pages don't clobber each other) and dispatch a
+ * `tweakchange` event so <deck-stage> restyles its thumbnail rail to match.
  *
- *   data-type     spectral | newsreader | source   (typeface)
- *   data-paper    warm | neutral | cool             (paper tint)
- *   data-dividers dark | light                       (section divider style)
+ * A page can define window.DECK_THEME (an array of axes) before this loads to
+ * override the defaults below. Axis shape:
+ *   { key, label, attr|cssVar, def, options: [[value, label], …] }
  *
- * Choices persist to localStorage. After each change we dispatch a
- * `tweakchange` CustomEvent on window so <deck-stage> re-styles its
- * thumbnail rail to match (it listens for exactly that event).
- *
- * The control is presentation chrome, not a slide — it is marked
- * data-omelette-chrome and hidden when printing/exporting to PDF.
+ * The control is presentation chrome, not a slide — marked data-omelette-chrome
+ * and hidden when printing/exporting to PDF.
  */
 (function () {
   "use strict";
 
-  var AXES = {
-    type:     { attr: "data-type",     label: "Typeface", def: "spectral",
-                options: [["spectral", "Spectral"], ["newsreader", "Newsreader"], ["source", "Source Serif"]] },
-    paper:    { attr: "data-paper",    label: "Paper",    def: "warm",
-                options: [["warm", "Warm"], ["neutral", "Neutral"], ["cool", "Cool"]] },
-    dividers: { attr: "data-dividers", label: "Dividers", def: "dark",
-                options: [["dark", "Ink"], ["light", "Paper"]] },
-  };
-  var STORE_KEY = "music-deck.theme";
+  var DEFAULT_AXES = [
+    { key: "type", label: "Typeface", attr: "data-type", def: "spectral",
+      options: [["spectral", "Spectral"], ["newsreader", "Newsreader"], ["source", "Source Serif"]] },
+    { key: "paper", label: "Paper", attr: "data-paper", def: "warm",
+      options: [["warm", "Warm"], ["neutral", "Neutral"], ["cool", "Cool"]] },
+    { key: "dividers", label: "Dividers", attr: "data-dividers", def: "dark",
+      options: [["dark", "Ink"], ["light", "Paper"]] },
+  ];
+
+  var AXES = (window.DECK_THEME && window.DECK_THEME.length) ? window.DECK_THEME : DEFAULT_AXES;
+  // Per-deck key so the deck (dividers) and toolkit (accent) keep separate prefs.
+  var STORE_KEY = "music-deck.theme" + (window.DECK_ID ? "." + window.DECK_ID : "");
   var root = document.documentElement;
+
+  function axisFor(key) {
+    for (var i = 0; i < AXES.length; i++) if (AXES[i].key === key) return AXES[i];
+    return null;
+  }
+  function applyAxis(ax, value) {
+    if (ax.attr) root.setAttribute(ax.attr, value);
+    else if (ax.cssVar) root.style.setProperty(ax.cssVar, value);
+  }
+  function currentValue(ax) {
+    if (ax.attr) return root.getAttribute(ax.attr);
+    if (ax.cssVar) { var v = root.style.getPropertyValue(ax.cssVar); return v ? v.trim() : ""; }
+    return "";
+  }
+  function isColor(v) { return /^(oklch|rgb|hsl|#)/i.test(String(v)); }
 
   /* ---- persistence ---- */
   function load() {
-    try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; }
-    catch (e) { return {}; }
+    try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) { return {}; }
   }
   function save(state) {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
   }
 
-  // Seed from storage, falling back to whatever the <html> tag authored, then
-  // the axis default. Apply immediately so the first paint matches.
+  // Seed from storage → whatever the page authored → axis default. Apply now.
   var state = {};
   var stored = load();
-  Object.keys(AXES).forEach(function (k) {
-    var ax = AXES[k];
-    state[k] = stored[k] || root.getAttribute(ax.attr) || ax.def;
-    root.setAttribute(ax.attr, state[k]);
+  AXES.forEach(function (ax) {
+    state[ax.key] = stored[ax.key] || currentValue(ax) || ax.def;
+    applyAxis(ax, state[ax.key]);
   });
 
-  function set(k, v) {
-    state[k] = v;
-    root.setAttribute(AXES[k].attr, v);
+  function set(key, v) {
+    var ax = axisFor(key);
+    if (!ax) return;
+    state[key] = v;
+    applyAxis(ax, v);
     save(state);
-    // Let <deck-stage> mirror the change onto its rail thumbnails.
-    window.dispatchEvent(new CustomEvent("tweakchange", { detail: { key: k, value: v } }));
+    window.dispatchEvent(new CustomEvent("tweakchange", { detail: { key: key, value: v } }));
     render();
   }
 
@@ -79,9 +94,12 @@
     .deck-theme__seg { display: flex; gap: 2px; padding: 2px; border-radius: 8px; background: rgba(0,0,0,.06); }
     .deck-theme__seg button { flex: 1; min-width: 0; appearance: none; border: 0; background: transparent;
       color: rgba(41,38,27,.78); font: inherit; font-weight: 500; padding: 5px 4px; border-radius: 6px;
-      cursor: pointer; line-height: 1.2; overflow-wrap: anywhere; }
+      cursor: pointer; line-height: 1.2; overflow-wrap: anywhere; display: flex; align-items: center;
+      justify-content: center; gap: 5px; }
     .deck-theme__seg button[data-on] { background: rgba(255,255,255,.92); color: #29261b;
       box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+    .deck-theme__sw { width: 11px; height: 11px; border-radius: 50%; flex: 0 0 auto;
+      box-shadow: 0 0 0 .5px rgba(0,0,0,.2) inset; }
     @media print { .deck-theme { display: none !important; } }
     @media (max-width: 640px) { .deck-theme { display: none; } }
   `;
@@ -107,8 +125,7 @@
 
   function render() {
     panel.innerHTML = "";
-    Object.keys(AXES).forEach(function (k) {
-      var ax = AXES[k];
+    AXES.forEach(function (ax) {
       var sect = document.createElement("div");
       sect.className = "deck-theme__sect";
       sect.textContent = ax.label;
@@ -119,10 +136,17 @@
         var b = document.createElement("button");
         b.type = "button";
         b.setAttribute("role", "radio");
-        b.textContent = opt[1];
-        if (state[k] === opt[0]) { b.setAttribute("data-on", ""); b.setAttribute("aria-checked", "true"); }
+        // Colour axes get a swatch dot before the label.
+        if (ax.cssVar && isColor(opt[0])) {
+          var sw = document.createElement("span");
+          sw.className = "deck-theme__sw";
+          sw.style.background = opt[0];
+          b.appendChild(sw);
+        }
+        b.appendChild(document.createTextNode(opt[1]));
+        if (state[ax.key] === opt[0]) { b.setAttribute("data-on", ""); b.setAttribute("aria-checked", "true"); }
         else { b.setAttribute("aria-checked", "false"); }
-        b.addEventListener("click", function () { set(k, opt[0]); });
+        b.addEventListener("click", function () { set(ax.key, opt[0]); });
         seg.appendChild(b);
       });
       panel.appendChild(sect);
@@ -130,7 +154,6 @@
     });
   }
 
-  // Close when clicking outside the control.
   document.addEventListener("click", function (e) {
     if (!wrap.contains(e.target)) wrap.removeAttribute("data-open");
   });
