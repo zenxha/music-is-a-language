@@ -19,7 +19,9 @@ window.DeckStore = (function () {
   "use strict";
 
   var params = new URLSearchParams(location.search);
-  var DECK_ID = params.get("deck") || "music-as-a-language";
+  // ?deck= wins; otherwise a page can set window.DECK_ID (the toolkit does);
+  // otherwise the main deck's default.
+  var DECK_ID = params.get("deck") || window.DECK_ID || "music-as-a-language";
   var API = "/api/deck?id=" + encodeURIComponent(DECK_ID);
   var LS_KEY = "music-deck.content." + DECK_ID;
 

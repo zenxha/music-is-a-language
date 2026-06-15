@@ -38,11 +38,21 @@
     ".dynlbl", ".wline",
     ".ptop", ".taplabel", ".countlabel",
     ".legendlabel",
+    // Toolkit (v2) prose: concept/heading text, toolbox cards, function
+    // columns, the diatonic note, and the closing takeaways. (h2.stitle is
+    // already covered by the "h2" selector above.)
+    ".tbx .tt", ".tbx .td",
+    ".fn-name", ".fn-sub", ".fn-desc", ".fn-cadence",
+    ".dia-note", ".tk-lead", ".tk-body",
   ].join(",");
 
-  // Leave alone: anything inside an <svg> (generated geometry) and the live
-  // tap counter (a JS-written number).
-  var EXCLUDE_SEL = "svg, #liveCount";
+  // Leave alone: anything inside an <svg> (generated geometry), the live tap
+  // counter, and the toolkit's JS-generated widgets (keyboards, chord cards,
+  // option boards, readouts, the live-analysis palette/strip/note). Excluded by
+  // id where a class would also catch deck content (e.g. .readout exists on
+  // both the toolkit and the deck's harmony slide).
+  var EXCLUDE_SEL = "svg, #liveCount, .kbd, .chord-row, .opt-row, " +
+    "#diaOut, #secOut, #borOut, #scrPal, #scrStrip, #scrNote";
 
   var stage, slides = [], edits = {}, editing = false;
   var seed = {};                       // original innerHTML per editable id
