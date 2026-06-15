@@ -9,6 +9,21 @@ It's the projector aid for a ~90-minute music presentation: cover → opening
 show-of-hands → five sections (each with a dark divider) → wrap-up. The slides
 *support* the live performers; they don't reproduce the script.
 
+## Two pages
+
+There are two decks, both built on the same engine with the **same functionality**
+(inline editing, click-to-reveal builds, cloud sync, version history, theming):
+
+| Page | URL | What it is |
+|---|---|---|
+| **The deck** | `/` (`index.html`) | The main "Music as a Language" presentation. |
+| **Live Theory Toolkit** | `/toolkit.html` | "The Grammar of a Song" — an interactive C-major toolkit (diatonic set on a keyboard, functions, secondary dominants, borrowed chords, and a live song-analysis scratchpad) pulled up in any order during the talk. |
+
+Each page has its **own** cloud content store, so editing one never touches the
+other (the toolkit uses deck id `music-theory-toolkit`; the deck uses
+`music-as-a-language`). The toolkit's theme switcher swaps an **accent colour**
+(the chord-tone highlight) where the deck swaps divider style.
+
 ## Run it
 
 It's a static site — no build step, no dependencies to install. Open `index.html`
@@ -159,6 +174,8 @@ there (e.g. the chord captions, the waveform descriptions, the marker names).
 | File | What it is |
 |---|---|
 | `index.html` | The deck — all 16 slides as editable HTML. Start here. |
+| `toolkit.html` | The v2 Live Theory Toolkit page (same engine + functionality). |
+| `toolkit.css` / `toolkit.js` | Styling and the interactive keyboard/chord widgets for the toolkit. |
 | `deck.css` | All visual styling and the three theme variants. |
 | `deck-stage.js` | The "PowerPoint engine": `<deck-stage>` web component — scaling, navigation, thumbnail rail, reorder/skip/delete, print layout. Self-contained library; no need to edit. |
 | `deck-interactions.js` | The three live diagrams (Harmony, Dynamics, Heatmap). |
