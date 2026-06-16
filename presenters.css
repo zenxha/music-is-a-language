@@ -1,0 +1,117 @@
+/* ===== Presenter intro slides — shared by the deck and the toolkit =====
+ *
+ * Linked by both index.html and toolkit.html. Styles a "who's playing tonight"
+ * slide: a big portrait photo on the left, name / origin / story / bullets on
+ * the right. Uses the theme custom properties that BOTH deck.css and toolkit.css
+ * define (--paper, --ink, --ink-soft, --ink-faint, --line, --line-2, --paper-2,
+ * --font-display, --font-mono), so it themes correctly under either page. The
+ * bullet marker falls back to --tick when --accent isn't defined (the deck),
+ * and picks up the accent colour on the toolkit.
+ */
+
+.bio-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  gap: 84px;
+  align-items: stretch;
+  min-height: 0;
+}
+
+/* Photo: a replaceable slot. Swap the <div class="bio-photo"> for
+   <img class="bio-photo" src="photos/name.jpg" alt="Name"> to drop in a real
+   headshot — it crops to the frame. */
+.bio-photo {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  min-height: 0;
+  border: 2px dashed var(--line-2);
+  background-image: repeating-linear-gradient(45deg, transparent 0 12px,
+    color-mix(in oklab, var(--line) 55%, transparent) 12px 13px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+img.bio-photo {
+  border: none;
+  background: var(--paper-2);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.bio-photo .ph-lab {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.bio-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+.bio-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 18px;
+}
+.bio-name {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 92px;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 14px;
+}
+.bio-name em { font-style: italic; font-weight: 400; }
+.bio-from {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  margin-bottom: 34px;
+}
+.bio-story {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 34px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+  margin: 0 0 34px;
+  max-width: 32ch;
+}
+.bio-story em { font-style: italic; color: var(--ink); }
+.bio-points {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.bio-points li {
+  position: relative;
+  padding-left: 34px;
+  font-size: 30px;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.bio-points li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0.6em;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent, var(--tick));
+}
