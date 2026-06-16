@@ -56,6 +56,7 @@
 
   var stage, slides = [], edits = {}, editing = false;
   var seed = {};                       // original innerHTML per editable id
+  var seedImg = {};                    // original src per photo slot (data-edit-img)
   var statusEl = null, toggleBtn = null, backupsBtn = null, panel = null;
 
   function $slides() {
@@ -76,21 +77,44 @@
     });
   }
 
-  // Remember each editable's original text so a restore/import can fully
-  // reset to a snapshot — including reverting fields the snapshot doesn't mention.
+  // Remember each editable's original text (and each photo slot's default src)
+  // so a restore/import can fully reset to a snapshot — including reverting
+  // fields the snapshot doesn't mention.
   function captureSeed() {
     stage.querySelectorAll("[data-edit-id]").forEach(function (el) {
       seed[el.getAttribute("data-edit-id")] = el.innerHTML;
     });
+    stage.querySelectorAll("[data-edit-img]").forEach(function (el) {
+      var img = el.querySelector("img");
+      seedImg[el.getAttribute("data-edit-img")] = img ? img.getAttribute("src") || "" : "";
+    });
   }
 
-  // Authoritative render of a full edit map: any id not in the map falls back
-  // to its original seed text.
+  // Point a photo slot's <img> at a src (uploaded data-URL or the seed path),
+  // creating the <img> if needed and clearing the "missing" state so onerror
+  // can re-evaluate the new src.
+  function setSlotImage(slot, src) {
+    var img = slot.querySelector("img");
+    if (!img) {
+      img = document.createElement("img");
+      img.setAttribute("onerror", "this.classList.add('missing')");
+      slot.insertBefore(img, slot.firstChild);
+    }
+    img.classList.remove("missing");
+    img.src = src || "";
+  }
+
+  // Authoritative render of a full edit map: text ids fall back to their seed
+  // HTML; image ids fall back to their seed src (the photos/… default).
   function applyState(map) {
     stage.querySelectorAll("[data-edit-id]").forEach(function (el) {
       var id = el.getAttribute("data-edit-id");
       var html = (map && id in map) ? map[id] : seed[id];
       if (html != null && el.innerHTML !== html) el.innerHTML = html;
+    });
+    stage.querySelectorAll("[data-edit-img]").forEach(function (el) {
+      var id = el.getAttribute("data-edit-img");
+      setSlotImage(el, (map && map[id]) || seedImg[id]);
     });
   }
 
@@ -107,6 +131,51 @@
     if (!id) return;
     edits[id] = el.innerHTML;
     DeckStore.save(edits);
+  }
+
+  // ---- photo upload ----
+  // Downscale a picked image to a JPEG data-URL small enough to live in the
+  // shared store (these go in the same edits map, so keep them light). Steps
+  // quality down until under the byte budget.
+  function downscale(file, maxDim, budget) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var im = new Image();
+      im.onload = function () {
+        var scale = Math.min(1, maxDim / Math.max(im.width, im.height));
+        var cw = Math.max(1, Math.round(im.width * scale));
+        var ch = Math.max(1, Math.round(im.height * scale));
+        var c = document.createElement("canvas");
+        c.width = cw; c.height = ch;
+        c.getContext("2d").drawImage(im, 0, 0, cw, ch);
+        URL.revokeObjectURL(url);
+        var q = 0.85, out = c.toDataURL("image/jpeg", q);
+        while (out.length > budget && q > 0.4) { q -= 0.1; out = c.toDataURL("image/jpeg", q); }
+        resolve(out);
+      };
+      im.onerror = function () { URL.revokeObjectURL(url); reject(new Error("bad image")); };
+      im.src = url;
+    });
+  }
+
+  function pickImage(slot) {
+    var id = slot.getAttribute("data-edit-img");
+    if (!id) return;
+    var inp = document.createElement("input");
+    inp.type = "file";
+    inp.accept = "image/*";
+    inp.addEventListener("change", function () {
+      var f = inp.files && inp.files[0];
+      if (!f) return;
+      // 800px, ≤~240k chars each → three photos + text stay under the store's
+      // ~1MB value limit (they share one edits blob).
+      downscale(f, 800, 240000).then(function (dataUrl) {
+        setSlotImage(slot, dataUrl);
+        edits[id] = dataUrl;
+        DeckStore.save(edits);
+      }).catch(function () { alert("Couldn't read that image — try a different file."); });
+    });
+    inp.click();
   }
 
   // ---- edit mode ----
@@ -405,6 +474,13 @@
       e.preventDefault();
       var text = (e.clipboardData || window.clipboardData).getData("text/plain");
       document.execCommand("insertText", false, text);
+    });
+
+    // Click a photo slot in edit mode → upload/replace its image.
+    stage.addEventListener("click", function (e) {
+      if (!editing) return;
+      var slot = e.target.closest && e.target.closest("[data-edit-img]");
+      if (slot) { e.preventDefault(); pickImage(slot); }
     });
 
     // E toggles edit mode (ignored while typing in a field).

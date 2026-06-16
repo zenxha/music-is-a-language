@@ -33,14 +33,21 @@
   align-items: center;
   justify-content: center;
 }
-img.bio-photo {
-  border: none;
-  background: var(--paper-2);
+/* The <img> sits on top of the placeholder and fills the frame. If the file
+   isn't there yet, its onerror removes it and the dashed placeholder +
+   filename label show through. */
+.bio-photo img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+  background: var(--paper-2);
 }
+/* When the file is missing the inline onerror adds .missing → hide the <img>
+   so the dashed placeholder + filename label show through. */
+.bio-photo img.missing { display: none; }
 .bio-photo .ph-lab {
   font-family: var(--font-mono);
   font-size: 24px;
@@ -48,6 +55,25 @@ img.bio-photo {
   text-transform: uppercase;
   color: var(--ink-faint);
 }
+
+/* In edit mode the photo slot is click-to-upload. */
+deck-stage.deck-editing .bio-photo { cursor: pointer; }
+deck-stage.deck-editing .bio-photo::after {
+  content: "⤓ Replace photo";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.42);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+deck-stage.deck-editing .bio-photo:hover::after { opacity: 1; }
 
 .bio-text {
   display: flex;
