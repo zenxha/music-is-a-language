@@ -59,33 +59,53 @@ window.DeckStore = (function () {
     return { edits: readLocal(), source: "local" };
   }
 
-  var timer = null, pending = null, inFlight = false;
+  var timer = null, pending = null, inFlight = false, retries = 0, retryTimer = null;
 
   function save(edits) {
     pending = edits;
     writeLocal(edits);          // local cache is always current, instantly
     emit("saving");
     clearTimeout(timer);
+    clearTimeout(retryTimer);
+    retries = 0;
     timer = setTimeout(flush, 700);
   }
 
   async function flush() {
     if (pending == null || inFlight) return;
-    var edits = pending; pending = null; inFlight = true;
+    var snapshot = pending;     // keep `pending` set until the PUT confirms
+    inFlight = true;
+    var ok = false;
     try {
       var r = await fetch(API, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ edits: edits }),
+        body: JSON.stringify({ edits: snapshot }),
       });
+      ok = r.ok;
       cloudOK = r.ok;
-      emit(r.ok ? "cloud" : "local");
     } catch (e) {
       cloudOK = false;
-      emit("local"); // local cache already written; not lost
-    } finally {
-      inFlight = false;
-      if (pending != null) flush(); // a save landed mid-flight
+    }
+    inFlight = false;
+
+    if (ok) {
+      // Clear only if a newer save didn't replace it mid-flight.
+      if (pending === snapshot) pending = null;
+      retries = 0;
+      emit("cloud");
+      if (pending != null) flush();   // a newer save queued during the request
+    } else {
+      // Do NOT drop `pending`: the edit stays queued (and in localStorage), so
+      // it isn't lost and hasPending() stays true — which is what stops a
+      // focus/visibility refresh from clobbering an unsynced change with a
+      // stale cloud copy. Retry with backoff.
+      emit("local");
+      if (retries < 6) {
+        retries++;
+        clearTimeout(retryTimer);
+        retryTimer = setTimeout(flush, Math.min(20000, 800 * Math.pow(2, retries)));
+      }
     }
   }
 
