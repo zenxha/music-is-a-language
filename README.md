@@ -24,6 +24,11 @@ other (the toolkit uses deck id `music-theory-toolkit`; the deck uses
 `music-as-a-language`). The toolkit's theme switcher swaps an **accent colour**
 (the chord-tone highlight) where the deck swaps divider style.
 
+Both decks open with three **presenter intro slides** ("who's playing tonight")
+right after the cover — name, where-from, a short music story, and bullets, each
+with a replaceable photo. The text is click-to-edit; photos are swapped in the
+source (see `photos/README.md`).
+
 ## Run it
 
 It's a static site — no build step, no dependencies to install. Open `index.html`
@@ -176,6 +181,8 @@ there (e.g. the chord captions, the waveform descriptions, the marker names).
 | `index.html` | The deck — all 16 slides as editable HTML. Start here. |
 | `toolkit.html` | The v2 Live Theory Toolkit page (same engine + functionality). |
 | `toolkit.css` / `toolkit.js` | Styling and the interactive keyboard/chord widgets for the toolkit. |
+| `presenters.css` | Shared styling for the presenter intro slides (used by both pages). |
+| `photos/` | Drop presenter headshots here — see `photos/README.md` for how to swap them in. |
 | `deck.css` | All visual styling and the three theme variants. |
 | `deck-stage.js` | The "PowerPoint engine": `<deck-stage>` web component — scaling, navigation, thumbnail rail, reorder/skip/delete, print layout. Self-contained library; no need to edit. |
 | `deck-interactions.js` | The three live diagrams (Harmony, Dynamics, Heatmap). |
